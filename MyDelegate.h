@@ -32,5 +32,6 @@
 - (NSArray *)visibleApps;
 - (void)filterApps:(id)sender;
 - (void)launchAppAtPath:(NSString *)appPath;
+- (void) failInfo: (NSString *) appPath ;
 
 @end

@@ -181,12 +181,15 @@ static NSComparisonResult CompareAppsByName(id a, id b, void *context)
 - (void)launchAppAtPath:(NSString *)appPath
 {
     NSString *appName = [[appPath lastPathComponent] stringByDeletingPathExtension];
+	 NSLog(@"Selected AppName: %@", appName);
     BOOL launched = [[NSWorkspace sharedWorkspace] launchApplication:appName];
 
-    if (launched) {
+    if (launched == YES) {
         [NSApp terminate:nil];
-    } else {
+    } 
+	else {
         NSLog(@"Could not launch %@.", appPath);
+        [self failInfo: appPath];
     }
 }
 
@@ -195,6 +198,17 @@ static NSComparisonResult CompareAppsByName(id a, id b, void *context)
 {
     NSLog(@"Launcher termination requested");
     return NSTerminateNow;
+}
+
+- (void) failInfo: (NSString *) appPath 
+{
+ NSString *errorMessage = @"Could not launch ";
+ NSString *messageInfo = [errorMessage stringByAppendingString: appPath];
+ NSAlert *alert = [[[NSAlert alloc] init] autorelease];
+	[alert setMessageText: @"Launch failed"];
+	[alert setInformativeText: messageInfo];
+	[alert runModal];
+	[NSApp terminate:nil];
 }
 
 @end
