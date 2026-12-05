@@ -40,10 +40,7 @@ static NSComparisonResult CompareAppsByName(id a, id b, void *context)
     [self loadApps];
 
     _panel = [[NSPanel alloc] initWithContentRect:NSMakeRect(200, 200, 420, 500)
-                                        styleMask:(NSTitledWindowMask |
-                                                   NSClosableWindowMask |
-                                                   NSMiniaturizableWindowMask)
-                                          backing:NSBackingStoreBuffered
+                                        styleMask:(NSTitledWindowMask)                                                                  backing:NSBackingStoreBuffered
                                             defer:NO];
     [_panel setTitle: _(@"Applications") ];
 
@@ -68,7 +65,36 @@ static NSComparisonResult CompareAppsByName(id a, id b, void *context)
     [content addSubview:scroll];
 
     [_panel makeKeyAndOrderFront:nil];
+	
+	 [self createMenu];
 
+}
+
+- (void) createMenu
+{
+  // The menu here...
+  NSMenu *menu;
+  NSMenu *infoMenu;
+  NSMenuItem *menuItem;
+  
+  menu = AUTORELEASE ([NSMenu new]);
+  infoMenu = AUTORELEASE ([NSMenu new]);
+  
+  [infoMenu addItemWithTitle: @"Info Panel..." 
+            action: @selector (orderFrontStandardInfoPanel:) 
+            keyEquivalent: @""];
+
+  menuItem = (NSMenuItem *)[menu addItemWithTitle: @"Info..." 
+                   action: NULL 
+                   keyEquivalent: @""];
+
+  [menu setSubmenu: infoMenu  forItem: menuItem];
+  
+  [menu addItemWithTitle: @"Quit"  
+        action: @selector (terminate:)  
+        keyEquivalent: @"q"];
+  
+  [NSApp setMainMenu: menu];
 }
 
 - (NSString *) getApplicationsFolderPath

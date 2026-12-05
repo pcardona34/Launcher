@@ -3,7 +3,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 #
 # Application
 #
-VERSION = 0.4
+VERSION = 0.5
 PACKAGE_NAME = Launcher
 APP_NAME = Launcher
 Launcher_APPLICATION_ICON = Launcher.tiff
