@@ -80,17 +80,17 @@ static NSComparisonResult CompareAppsByName(id a, id b, void *context)
   menu = AUTORELEASE ([NSMenu new]);
   infoMenu = AUTORELEASE ([NSMenu new]);
   
-  [infoMenu addItemWithTitle: @"Info Panel..." 
+  [infoMenu addItemWithTitle: _(@"Info Panel...")
             action: @selector (orderFrontStandardInfoPanel:) 
             keyEquivalent: @""];
 
-  menuItem = (NSMenuItem *)[menu addItemWithTitle: @"Info..." 
+  menuItem = (NSMenuItem *)[menu addItemWithTitle: _(@"Info") 
                    action: NULL 
                    keyEquivalent: @""];
 
   [menu setSubmenu: infoMenu  forItem: menuItem];
   
-  [menu addItemWithTitle: @"Quit"  
+  [menu addItemWithTitle: _(@"Quit") 
         action: @selector (terminate:)  
         keyEquivalent: @"q"];
   
@@ -231,7 +231,7 @@ static NSComparisonResult CompareAppsByName(id a, id b, void *context)
  NSString *errorMessage = @"Could not launch ";
  NSString *messageInfo = [errorMessage stringByAppendingString: appPath];
  NSAlert *alert = [[[NSAlert alloc] init] autorelease];
-	[alert setMessageText: @"Launch failed"];
+	[alert setMessageText: _(@"Launch failed")];
 	[alert setInformativeText: messageInfo];
 	[alert runModal];
 	[NSApp terminate:nil];

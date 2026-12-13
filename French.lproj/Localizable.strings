@@ -1,3 +1,6 @@
 /* Localizable strings */
 "Applications" = "Applications";
-
+"Info" = "Informations";
+"Info Panel..." = "À propos...";
+"Quit" = "Quitter";
+"Launch failed" = "L'exécution a échoué";
